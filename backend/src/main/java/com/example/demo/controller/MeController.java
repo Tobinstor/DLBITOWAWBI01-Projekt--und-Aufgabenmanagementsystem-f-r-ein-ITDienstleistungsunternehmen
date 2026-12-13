@@ -16,12 +16,12 @@ public class MeController {
         this.users = users;
     }
 
-    public record MeResponse(String username, String fullName, String role) {
+    public record MeResponse(Long id, String username, String fullName, String role) {
     }
 
     @GetMapping("/api/me")
     public MeResponse me(Authentication auth) {
         AppUser u = users.findByUsername(auth.getName()).orElseThrow();
-        return new MeResponse(u.getUsername(), u.getFullName(), u.getRole().name());
+        return new MeResponse(u.getId(), u.getUsername(), u.getFullName(), u.getRole().name());
     }
 }
